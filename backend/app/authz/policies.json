@@ -1,0 +1,38 @@
+{
+  "project:view": {
+    "all": ["is_project_member"],
+    "message": "You can only view projects you are a member of."
+  },
+  "project:update": {
+    "all": ["is_project_owner"],
+    "message": "Only the project owner can update this project."
+  },
+  "project:delete": {
+    "all": ["is_project_owner"],
+    "message": "Only the project owner can delete this project."
+  },
+  "project:manage_members": {
+    "all": ["is_project_owner"],
+    "message": "Only the project owner can add or remove members."
+  },
+  "task:view": {
+    "all": ["is_project_member"],
+    "message": "You can only view tasks in projects you are a member of."
+  },
+  "task:create": {
+    "all": ["is_project_member"],
+    "message": "Only project members can create tasks."
+  },
+  "task:update": {
+    "any": ["is_task_creator", "is_task_assignee"],
+    "message": "Only the task's creator or its assignee can update it."
+  },
+  "task:delete": {
+    "all": ["task_is_todo", "is_project_owner"],
+    "message": "A task can only be deleted by the project owner while its status is Todo."
+  },
+  "task:complete": {
+    "all": ["task_has_assignee", "task_info_complete"],
+    "message": "A task can only be completed when it has an assignee and a title, description, priority and due date."
+  }
+}
